@@ -17,10 +17,10 @@ Image du mur de commanditaires destinée à servir de fond dans Microsoft Teams.
 Logiciel, service, langage ou format représenté dans le catalogue par un nom et un logo.
 
 **Catalogue**
-Ensemble des outils proposés pour composer le mur.
+Ensemble des outils de la version de Simple Icons proposée pour composer le mur.
 
 **Sélection**
-Ensemble des outils que la personne a choisis pour son mur. Une sélection peut être vide.
+Ensemble des outils distincts que la personne a choisis pour son mur. Une sélection contient de zéro à douze outils.
 
 **Présélection**
 Ensemble prédéfini d’outils associé à un profil métier. L’appliquer remplace la sélection courante, qui reste modifiable.

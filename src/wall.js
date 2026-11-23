@@ -40,7 +40,7 @@ function layoutWall(tools) {
   return placements;
 }
 
-const logoPaths = new Map(ICONS.map(({ slug, path }) => [slug, new Path2D(path)]));
+const logoPaths = new WeakMap();
 
 function drawWall(canvas, tools, style) {
   const context = canvas.getContext('2d');
@@ -51,6 +51,7 @@ function drawWall(canvas, tools, style) {
   context.textBaseline = 'middle';
 
   for (const { x, y, tool } of layoutWall(tools)) {
+    if (!logoPaths.has(tool)) logoPaths.set(tool, new Path2D(tool.path));
     const size = LOGO_SIZES[tool.slug] ?? LOGO_SIZE;
     const logoY = style.showNames ? y - 23 : y;
 
@@ -58,7 +59,7 @@ function drawWall(canvas, tools, style) {
     context.translate(x - size / 2, logoY - size / 2);
     context.scale(size / 24, size / 24);
     context.fillStyle = style.useCatalogueColours ? tool.hex : style.foreground;
-    context.fill(logoPaths.get(tool.slug));
+    context.fill(logoPaths.get(tool));
     context.restore();
 
     if (style.showNames) {

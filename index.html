@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="src/catalogue.js"></script>
   <script defer src="src/wall.js"></script>
+  <script defer src="src/search.js"></script>
   <script defer src="src/app.js"></script>
 </head>
 <body>
@@ -47,10 +48,24 @@
 
       <section class="control-section" aria-labelledby="catalogue-heading">
         <div class="panel-heading">
-          <h2 id="catalogue-heading">Catalogue</h2>
+          <h2 id="catalogue-heading"><label for="icon-search">Rechercher un logo</label></h2>
+          <span id="catalogue-size" class="selection-summary"></span>
+        </div>
+        <div class="icon-search">
+          <input id="icon-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results"
+            autocomplete="off" spellcheck="false" placeholder="Ex. Firefox, Docker, Figma">
+          <ul id="search-results" class="search-results" role="listbox" aria-label="Suggestions de logos" hidden></ul>
+        </div>
+        <p id="search-message" class="search-message" role="status"></p>
+      </section>
+
+      <section class="control-section" aria-labelledby="selection-heading">
+        <div class="panel-heading">
+          <h2 id="selection-heading">Logos sélectionnés</h2>
           <p id="selection-summary" class="selection-summary" role="status"></p>
         </div>
-        <div id="catalogue" class="catalogue"></div>
+        <p id="selection-message" class="search-message" role="status"></p>
+        <div id="selected-logos" class="selected-logos"></div>
       </section>
 
       <section class="control-section" aria-labelledby="appearance-heading">

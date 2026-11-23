@@ -41,7 +41,7 @@ button {
   color: inherit;
 }
 
-button:enabled, input, label {
+button:enabled, label, input:is([type='checkbox'], [type='color']) {
   cursor: pointer;
 }
 
@@ -198,7 +198,7 @@ canvas {
   border-top: 1px solid var(--line);
 }
 
-.presets, .catalogue, .color-pickers {
+.presets, .selected-logos, .color-pickers {
   display: grid;
   gap: 0.5rem;
   margin-top: 0.7rem;
@@ -208,8 +208,81 @@ canvas {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.catalogue {
+.selected-logos {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.selected-logos:empty {
+  display: none;
+}
+
+.icon-search {
+  margin-top: 0.7rem;
+}
+
+#icon-search {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #8894a6;
+  border-radius: 0.55rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#icon-search::placeholder {
+  color: var(--muted);
+}
+
+.search-results {
+  max-height: 14rem;
+  margin: 0.35rem 0 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  list-style: none;
+}
+
+.search-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.35rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.search-option:is(:hover, [aria-selected='true']) {
+  background: var(--selected);
+}
+
+.search-option[aria-disabled='true'] {
+  color: var(--muted);
+  cursor: default;
+}
+
+.search-option svg {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: currentColor;
+}
+
+.search-message:not(:empty), .option-status {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.search-message:not(:empty) {
+  margin-top: 0.45rem;
+}
+
+.option-status {
+  margin-left: auto;
+  text-align: right;
 }
 
 .presets button, .tool {
@@ -248,22 +321,18 @@ canvas {
   border-color: #7a889e;
 }
 
-.tool[aria-pressed='true'], .presets button[aria-current='true'] {
+.tool, .presets button[aria-current='true'] {
   border-color: var(--selected-border);
   background: var(--selected);
   font-weight: 750;
 }
 
-.tool[aria-pressed='true']::after {
-  content: '';
+.remove-mark {
   position: absolute;
-  top: 0.47rem;
-  right: 0.55rem;
-  width: 0.56rem;
-  height: 0.32rem;
-  border: solid #466519;
-  border-width: 0 0 2px 2px;
-  transform: rotate(-45deg);
+  top: 0.25rem;
+  right: 0.45rem;
+  color: var(--muted);
+  font-size: 1rem;
 }
 
 .color-setting {
