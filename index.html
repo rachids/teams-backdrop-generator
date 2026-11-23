@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Composez un arrière-plan Microsoft Teams avec les logos de vos outils.">
+  <title>Votre mur d’outils</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/catalogue.js"></script>
+  <script defer src="src/wall.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>Votre mur d’outils</h1>
+      <p>Composez votre arrière-plan Microsoft Teams.</p>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel preview" aria-labelledby="preview-heading">
+      <div class="panel-heading">
+        <h2 id="preview-heading">Aperçu</h2>
+        <span class="preview-format">PNG · 1920 × 1080</span>
+      </div>
+      <div class="preview-stage">
+        <canvas id="wall" width="1920" height="1080" role="img" aria-label="Aperçu du mur de commanditaires"></canvas>
+        <p id="empty-message" class="empty-message" hidden>Choisissez une icône pour composer le mur.</p>
+      </div>
+      <p id="contrast-message" class="notice" role="status"></p>
+      <p id="download-message" class="notice" role="status"></p>
+      <div class="preview-actions">
+        <button class="download" id="download" type="button" disabled>Télécharger le fond</button>
+      </div>
+    </section>
+
+    <div class="panel controls">
+      <section class="control-section" aria-labelledby="presets-heading">
+        <h2 id="presets-heading">Présélections</h2>
+        <div class="presets">
+          <button type="button" data-preset="web">Développement web</button>
+          <button type="button" data-preset="ai">AI Expert</button>
+        </div>
+      </section>
+
+      <section class="control-section" aria-labelledby="catalogue-heading">
+        <div class="panel-heading">
+          <h2 id="catalogue-heading">Catalogue</h2>
+          <p id="selection-summary" class="selection-summary" role="status"></p>
+        </div>
+        <div id="catalogue" class="catalogue"></div>
+      </section>
+
+      <section class="control-section" aria-labelledby="appearance-heading">
+        <h2 id="appearance-heading">Apparence</h2>
+        <div class="color-pickers">
+          <div class="color-setting">
+            <input id="background" type="color">
+            <div>
+              <label for="background">Fond</label>
+              <span id="background-value" class="color-value" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="color-setting">
+            <input id="foreground" type="color">
+            <div>
+              <label id="foreground-label" for="foreground">Logos et noms</label>
+              <span id="foreground-value" class="color-value" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <div class="toggles">
+          <label><input id="catalogue-colours" type="checkbox"> Couleurs du catalogue</label>
+          <label><input id="show-names" type="checkbox"> Afficher les noms</label>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
